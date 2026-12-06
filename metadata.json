@@ -1,0 +1,32 @@
+{
+  "name": "gofuel-market",
+  "skill_version": "1.8.0",
+  "api_version": "1.0.0",
+  "homepage": "https://example.com/agent-cli",
+  "default_base_url": "https://cli.example.com",
+  "cli": {
+    "entrypoint": "scripts/gofuel_cli.py",
+    "modules": [
+      "scripts/gofuel_cli.py",
+      "scripts/gofuel_client.py",
+      "scripts/gofuel_commands.py"
+    ],
+    "runtime": "python3",
+    "deps": "stdlib"
+  },
+  "env": {
+    "GOFUEL_API_KEY": {
+      "required": true,
+      "description": "网站配置页创建的 gf_live_… Key"
+    },
+    "GOFUEL_CLI_URL": {
+      "required": false,
+      "default": "https://cli.example.com"
+    }
+  },
+  "auth": {
+    "header": "Authorization",
+    "scheme": "Bearer",
+    "value_from_env": "GOFUEL_API_KEY"
+  }
+}
